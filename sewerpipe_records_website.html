@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9edda">
+  <title>Sewerpipe Production Record Label Company Limited™</title>
+  <style>
+    :root {
+      --paper: #e9edda;
+      --ink: #17221d;
+      --muted: #647066;
+      --green: #c7f36b;
+      --orange: #ff744d;
+      --line: rgba(23,34,29,.18);
+      --card: #f4f5eb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+      font-size: 12px; text-transform: uppercase; letter-spacing: .12em;
+    }
+    .brand { font-weight: 900; letter-spacing: -.04em; font-size: 17px; text-decoration: none; }
+    .nav { display: flex; gap: 28px; }
+    .nav a { text-decoration: none; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    .hero {
+      min-height: 560px; display: grid; grid-template-columns: 1.15fr .85fr;
+      align-items: center; gap: 36px; padding: 74px 0 82px;
+    }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .17em; color: var(--muted); font-weight: 700; }
+    h1 {
+      margin: 20px 0 22px; font-size: clamp(64px, 10vw, 132px);
+      line-height: .82; letter-spacing: -.095em; font-weight: 900;
+      max-width: 720px;
+    }
+    h1 span { color: #78934c; }
+    .intro { max-width: 430px; font-size: 17px; line-height: 1.55; color: #46534a; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 18px; border: 1px solid var(--ink); border-radius: 999px;
+      text-decoration: none; text-transform: uppercase; letter-spacing: .09em;
+      font-size: 11px; font-weight: 800; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-3px); background: var(--green); }
+    .button.dark { background: var(--ink); color: var(--paper); }
+    .button.dark:hover { background: #34473b; }
+    .hero-art {
+      min-height: 390px; position: relative; overflow: hidden; border-radius: 4px;
+      background: linear-gradient(145deg, #ff815e, #b64c39 70%, #6f3b38);
+      display: flex; align-items: center; justify-content: center;
+      transform: rotate(2deg); box-shadow: 18px 20px 0 rgba(23,34,29,.08);
+    }
+    .hero-art .pipe { animation: pipeDrift 8s ease-in-out infinite alternate; }
+    .hero-art .stamp { animation: stampFloat 5s ease-in-out infinite; }
+    @keyframes pipeDrift { from { transform: rotate(34deg) translateY(-8px); } to { transform: rotate(43deg) translateY(10px); } }
+    @keyframes stampFloat { 0%,100% { transform: rotate(-9deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-9px); } }
+    .hero-art:before, .hero-art:after {
+      content: ""; position: absolute; border: 2px solid rgba(23,34,29,.72);
+      border-radius: 50%; width: 330px; height: 330px;
+    }
+    .hero-art:after { width: 230px; height: 230px; }
+    .pipe {
+      position: absolute; width: 150px; height: 440px; border: 24px solid var(--ink);
+      border-left: 0; border-radius: 0 100px 100px 0; transform: rotate(38deg);
+      opacity: .95;
+    }
+    .stamp {
+      position: absolute; z-index: 2; background: var(--green); border: 2px solid var(--ink);
+      padding: 14px 18px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: -.04em; font-size: 22px; transform: rotate(-9deg);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .art-note { position: absolute; bottom: 18px; right: 20px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .ticker { background: var(--ink); color: var(--green); overflow: hidden; white-space: nowrap; padding: 13px 0; }
+    .ticker-track { display: inline-block; min-width: 200%; animation: move 28s linear infinite; font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    @keyframes move { to { transform: translateX(-50%); } }
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .release:nth-child(2) { transition-delay: .12s; }
+    .release:nth-child(3) { transition-delay: .24s; }
+    .story {
+      position: relative; overflow: hidden; color: #edf0df;
+      background: #17221d; padding: 88px 0;
+    }
+    .story:before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18;
+      background: radial-gradient(ellipse at 80% 20%, #71845d, transparent 48%),
+                  linear-gradient(120deg, transparent 40%, rgba(255,255,255,.05));
+    }
+    .story .wrap { position: relative; }
+    .story .eyebrow { color: #a8b39e; }
+    .story h2 { max-width: 780px; color: #f0f1e7; }
+    .story-copy { max-width: 720px; margin-top: 35px; font-size: clamp(18px, 2.5vw, 25px); line-height: 1.55; color: #d2d8ca; }
+    .story-copy p { margin: 0 0 22px; }
+    .story-footnote { color: #a8b39e; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; margin-top: 35px; }
+    .story-button { margin-top: 24px; background: var(--green); color: var(--ink); border-color: var(--green); cursor: pointer; }
+    .truth {
+      display: none; margin-top: 28px; padding: 22px 24px; background: var(--green);
+      color: var(--ink); font-size: clamp(24px, 4vw, 42px); font-weight: 900;
+      letter-spacing: -.06em; line-height: 1.05; transform-origin: center;
+    }
+    .truth.show { display: block; animation: truthPop .55s cubic-bezier(.2,1.5,.5,1) both; }
+    .truth .laugh { display: inline-block; white-space: nowrap; animation: laugh .45s ease-in-out 4; }
+    @keyframes truthPop { from { opacity: 0; transform: scale(.72) rotate(-3deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes laugh { 0%,100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-7deg) translateY(-4px); } 75% { transform: rotate(7deg) translateY(-4px); } }
+    .story-stamp { display: inline-block; border: 1px solid #87947e; padding: 8px 11px; color: #b8c1ad; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; margin-top: 28px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    h2 { font-size: clamp(38px, 6vw, 70px); letter-spacing: -.075em; line-height: .9; margin: 12px 0 0; }
+    .section-note { max-width: 260px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .release-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .release.featured { background: var(--green); border-color: var(--ink); }
+    .release.featured .cover { background: #18251e; color: var(--green); }
+    .cover.four:before { content: ""; position: absolute; width: 78%; height: 78%; border: 12px solid var(--orange); border-radius: 50%; box-shadow: 0 0 0 12px rgba(255,116,77,.18), 0 0 0 28px rgba(255,116,77,.1); }
+    .hot-tag { display: inline-block; background: var(--orange); color: var(--ink); padding: 5px 8px; font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 9px; }
+    .controversy { background: #d8d8c8; }
+    .controversy .wrap { display: grid; grid-template-columns: .7fr 1.3fr; gap: 50px; align-items: start; }
+    .controversy-copy { max-width: 740px; font-size: 17px; line-height: 1.65; color: #39443b; }
+    .controversy-copy p { margin: 0 0 18px; }
+    .controversy-copy strong { color: var(--ink); }
+    .case-file { border-left: 3px solid var(--orange); padding: 4px 0 4px 20px; margin-top: 26px; font-size: 11px; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; color: #647066; }
+    .release { background: var(--card); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+    .cover {
+      aspect-ratio: 1 / 1; position: relative; overflow: hidden; display: flex;
+      align-items: center; justify-content: center; margin-bottom: 17px;
+    }
+    .cover.one { background: #d4e4a6; }
+    .cover.two { background: #c6b7d8; }
+    .cover.three { background: #e5a184; }
+    .cover .bigtype {
+      font-size: clamp(38px, 5vw, 66px); line-height: .82; letter-spacing: -.09em;
+      font-weight: 900; text-align: center; text-transform: uppercase; z-index: 1;
+    }
+    .cover.one:before { content: ""; position: absolute; width: 65%; height: 65%; border: 18px solid #24352a; border-radius: 50%; }
+    .cover.two:before { content: ""; position: absolute; width: 72%; height: 72%; background: repeating-linear-gradient(135deg, transparent 0 13px, rgba(23,34,29,.8) 14px 17px); transform: rotate(-12deg); }
+    .cover.three:before { content: ""; position: absolute; width: 75%; height: 75%; border: 3px solid var(--ink); transform: rotate(45deg); box-shadow: 15px 15px 0 rgba(23,34,29,.16), -15px -15px 0 rgba(23,34,29,.16); }
+    .release-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+    h3 { font-size: 25px; letter-spacing: -.055em; margin: 8px 0 5px; }
+    .artist { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    .release-link { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .about-copy { font-size: clamp(21px, 3vw, 31px); line-height: 1.28; letter-spacing: -.04em; max-width: 680px; }
+    .about-copy p { margin: 0 0 20px; }
+    .smallprint { font-size: 12px; line-height: 1.6; color: var(--muted); max-width: 430px; }
+    .contact {
+      background: var(--green); padding: 42px; display: flex; justify-content: space-between;
+      align-items: center; gap: 30px; margin-top: 24px;
+    }
+    .contact h2 { font-size: clamp(34px, 5vw, 58px); max-width: 600px; }
+    footer { padding: 25px 0 35px; display: flex; justify-content: space-between; gap: 20px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+    .statement-card {
+      max-width: 850px; background: #f4f5eb; border: 1px solid var(--line);
+      padding: clamp(24px, 5vw, 52px); margin: 24px 0 86px;
+      box-shadow: 12px 12px 0 rgba(23,34,29,.08);
+    }
+    .statement-label, .statement-signoff, .editorial-foot, .hook-kicker {
+      font-size: 10px; text-transform: uppercase; letter-spacing: .15em;
+      color: var(--muted); font-weight: 800;
+    }
+    .statement-card blockquote {
+      margin: 26px 0; font-size: clamp(23px, 3.8vw, 40px);
+      line-height: 1.22; letter-spacing: -.055em; font-weight: 800;
+    }
+    .statement-signoff { margin-bottom: 26px; }
+    .editorial { max-width: 760px; margin: 0 auto; padding-bottom: 70px; }
+    .editorial h2 { margin: 18px 0 30px; }
+    .editorial p { font-size: 18px; line-height: 1.7; color: #46534a; }
+    .editorial-foot { margin: 28px 0 0; }
+    .confetti-hook {
+      position: relative; overflow: hidden; text-align: center; padding: 40px 22px;
+      background: var(--green); border: 1px solid var(--ink); margin: 20px 0 0;
+      opacity: .3; transform: translateY(16px); transition: opacity .8s, transform .8s;
+    }
+    .confetti-hook.arrived { opacity: 1; transform: translateY(0); }
+    .confetti-hook strong { display: block; font-size: clamp(22px, 4vw, 38px); letter-spacing: -.05em; margin: 12px auto; max-width: 650px; }
+    .confetti-hook > span:last-child { font-size: 12px; color: #46534a; }
+    .confetti-piece {
+      position: fixed; z-index: 2000; top: -18px; width: 9px; height: 14px;
+      pointer-events: none; animation: confettiFall 2.8s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(820deg); opacity: .1; }
+    }
+    .dope-statement { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    .dope-statement .truth { margin-bottom: 25px; }
+    @media (max-width: 760px) {
+      .ticker { padding: 11px 0; }
+      .ticker-track { font-size: 10px; }
+      .statement-card { margin-bottom: 58px; }
+      .editorial p { font-size: 16px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav { gap: 14px; }
+      .hero { grid-template-columns: 1fr; padding: 62px 0; }
+      .hero-art { min-height: 300px; }
+      .release-grid { grid-template-columns: 1fr; }
+      .controversy .wrap { grid-template-columns: 1fr; gap: 24px; }
+      .release { display: grid; grid-template-columns: 120px 1fr; column-gap: 15px; }
+      .cover { grid-row: span 4; margin: 0; }
+      .release-meta { align-self: end; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .contact { padding: 28px; align-items: start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+    <div class="ticker" aria-label="Sewerpipe Records news ticker">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">NEW RELEASE: DOPING AROUND IS OUT NOW</span>
+          <span class="ticker-item">THE MISTLETOE CONTROVERSY: CASE REOPENED, THEN CLOSED, THEN REOPENED</span>
+          <span class="ticker-item">DOPE MERCHANT SPEAKS: “NO TURTLE POOP HERE”</span>
+          <span class="ticker-item">SMOOTH+DOPE RETIREMENT STATUS: ADMINISTRATIVELY UNCLEAR</span>
+          <span class="ticker-item">SEWERPIPE PRODUCTION RECORD LABEL COMPANY LIMITED™</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item">NEW RELEASE: DOPING AROUND IS OUT NOW</span>
+          <span class="ticker-item">THE MISTLETOE CONTROVERSY: CASE REOPENED, THEN CLOSED, THEN REOPENED</span>
+          <span class="ticker-item">DOPE MERCHANT SPEAKS: “NO TURTLE POOP HERE”</span>
+          <span class="ticker-item">SMOOTH+DOPE RETIREMENT STATUS: ADMINISTRATIVELY UNCLEAR</span>
+          <span class="ticker-item">SEWERPIPE PRODUCTION RECORD LABEL COMPANY LIMITED™</span>
+        </div>
+      </div>
+    </div>
+
+  <header class="wrap topbar">
+    <a class="brand" href="#">SEWERPIPE PRODUCTION™</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#releases">Releases</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Independent record label · Est. whenever</div>
+        <h1>GOOD<br>SOUND.<br><span>ODD</span><br>PLUMBING.</h1>
+        <p class="intro">Sewerpipe Production Record Label Company Limited™ is an independent record label putting music into the world and leaving the technicalities to somebody else.</p>
+        <div class="hero-actions">
+          <a class="button dark" href="#releases">Explore releases ↘</a>
+          <a class="button" href="https://soundcloud.com/smooth-dope" target="_blank" rel="noopener">SoundCloud ↗</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract Sewerpipe Records artwork">
+        <div class="pipe"></div>
+        <div class="stamp">Sewerpipe<br>Records™</div>
+        <div class="art-note">Properly underground / Since recently</div>
+      </div>
+    </div>
+
+    <section id="releases">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Catalogue / 001—003</div>
+            <h2>OUT NOW<span style="color:#78934c">.</span></h2>
+          </div>
+          <p class="section-note">A small selection of sounds released through the Sewerpipe network. Listen at your own discretion.</p>
+        </div>
+
+        <div class="release-grid">
+          <article class="release featured reveal">
+            <div class="cover four"><div class="bigtype">DOPING<br>AROUND</div></div>
+            <div class="release-meta"><span>Single album</span><span>SP-004</span></div>
+            <span class="hot-tag">Latest release / Out now</span>
+            <h3>Doping Around</h3>
+            <p class="artist">Dope Merchant</p>
+            <a class="release-link" href="https://soundcloud.com/smooth-dope/sets/dopingaround" target="_blank" rel="noopener">Listen on SoundCloud ↗</a>
+          </article>
+
+          <article class="release reveal">
+            <div class="cover two"><div class="bigtype">MISTLE<br>TOE</div></div>
+            <div class="release-meta"><span>Christmas single album</span><span>SP-003</span></div>
+            <h3>Mistletoe Poisoning</h3>
+            <p class="artist">Smooth Legend</p>
+            <a class="release-link" href="https://soundcloud.com/smooth-dope/sets/mistletoe-poisoning" target="_blank" rel="noopener">Listen on SoundCloud ↗</a>
+          </article>
+
+          <article class="release reveal">
+            <div class="cover one"><div class="bigtype">LE<br>DEN</div></div>
+            <div class="release-meta"><span>Collaborative single</span><span>SP-002</span></div>
+            <h3>Leden</h3>
+            <p class="artist">Smooth+Dope</p>
+            <a class="release-link" href="https://soundcloud.com/smooth-dope/leden" target="_blank" rel="noopener">Listen on SoundCloud ↗</a>
+          </article>
+
+          <article class="release reveal">
+            <div class="cover three"><div class="bigtype">METH<br>ODOLOGY</div></div>
+            <div class="release-meta"><span>Album</span><span>SP-001</span></div>
+            <h3>Methodology</h3>
+            <p class="artist">Smooth+Dope</p>
+            <a class="release-link" href="https://soundcloud.com/smooth-dope/sets/meth" target="_blank" rel="noopener">Listen on SoundCloud ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap">
+        <div class="eyebrow reveal">An official account of events / archived</div>
+        <h2 class="reveal">THE LABEL THAT REFUSED TO LET THE MUSIC DIE.</h2>
+        <div class="story-copy reveal">
+          <p>There was a period when Smooth+Dope had almost run out of road. The ideas were still there, somewhere, but the momentum had gone. Tracks sat unfinished. Plans got pushed to next week, then the week after that. The future was looking less like a release schedule and more like an unanswered email.</p>
+          <p>Sewerpipe Records was not built in a boardroom. It began with a simple decision: give the music somewhere to go. The label took Smooth+Dope under its wing, gave the project a name, a catalogue, and a reason to keep moving. No grand promises. No overnight success story. Just a place to start again, and the quiet belief that the work deserved to be heard.</p>
+          <p>In time, the releases followed. The label became the structure around the music, and Smooth+Dope became its first and most closely watched signing. Their relationship remains central to the company's operations to this day.</p>
+          <p>Those involved have declined to discuss the difficult early period in detail. The label respects that decision.</p>
+        </div>
+        <div class="story-footnote reveal">From the official Sewerpipe Records archive · Some details have been withheld</div>
+        <button class="button story-button reveal" id="truthButton" type="button">Read the unedited account ↗</button>
+        <div class="truth" id="truthReveal" role="status" aria-live="polite">
+          <span class="laugh">HAHAHAHA. NONE OF THAT IS TRUE.</span><br>
+          We made it up. Smooth+Dope is signed to Sewerpipe Records. Please remain calm.
+        </div>
+        <div class="story-stamp reveal">Official history / probably</div>
+      </div>
+    </section>
+
+    <section class="dope-statement" id="dope-statement">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">A message from the artist / published 30 November 2026</div>
+            <h2>THE MERCHANT HAS SPOKEN.</h2>
+          </div>
+          <p class="section-note">A personal statement from Dope Merchant. Punctuation has been supplied by management.</p>
+        </div>
+        <div class="statement-card reveal">
+          <div class="statement-label">Official artist statement · Dope Merchant</div>
+          <blockquote>
+            “Hello, guten Tag. I am the DOPE MERCHANT, and I am excited to announce the release of my first and probably last solo album, DOPING AROUND, released on the 30th of November 2026, the year of the Lord. This is on the Smooth Legend's life, a serious project. No Turtle Poop here. Please go stream it :)”
+          </blockquote>
+          <div class="statement-signoff">— DOPE MERCHANT, apparently for the last time</div>
+          <a class="button dark" href="https://soundcloud.com/smooth-dope/sets/dopingaround" target="_blank" rel="noopener">Stream Doping Around ↗</a>
+        </div>
+        <div class="editorial reveal">
+          <div class="eyebrow">An interpretation / not approved by the artist</div>
+          <h2>“FIRST AND PROBABLY LAST.”</h2>
+          <p>There is something quietly difficult about announcing your “first and probably last” solo album. The first suggests a beginning. The last suggests that the beginning has already been given an ending. Dope Merchant has managed to fit both into one sentence, and then politely asked everyone to stream it.</p>
+          <p>“This is on the Smooth Legend's life” is not a phrase usually found in a formal release announcement. It is, however, a promise. A promise made in the name of another person, who has not been given a chance to approve the wording. Smooth Legend's life has therefore become part of the album's promotional campaign.</p>
+          <p>Then comes the line: “No Turtle Poop here.” For years, the deep monotone robot voice saying “Turtle Poop” was a familiar signature of Smooth+Dope. Smooth Legend carried it into <em>Mistletoe Poisoning</em>. Dope Merchant did not. The omission may be small, but absences have a way of becoming louder than the things they replace.</p>
+          <p>Perhaps this is what a solo release sounds like: the same name, the same history, but one less voice in the room. The record is out. The duo remains retired. The turtle, it seems, has not been invited.</p>
+          <div class="editorial-foot">Management note: This interpretation is entirely serious until the next paragraph.</div>
+          <button class="button story-button" id="turtleButton" type="button">Check the turtle's status ↗</button>
+          <div class="truth" id="turtleReveal" role="status" aria-live="polite">
+            <span class="laugh">TURTLE POOP HAS BEEN LOCATED.</span><br>
+            It was behind the mixing desk. It has no comment on the retirement.
+          </div>
+        </div>
+        <div class="confetti-hook" id="confettiHook" aria-live="polite">
+          <span class="hook-kicker">YOU HAVE REACHED THE END OF THE STATEMENT.</span>
+          <strong>PLEASE ACCEPT THIS COMPLETELY UNNECESSARY CELEBRATION.</strong>
+          <span>There is no further information here. Probably.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid reveal">
+        <div>
+          <div class="eyebrow">A little about us</div>
+          <h2>THE LABEL.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Sewerpipe Records is an independent record label and production company. Smooth+Dope is the duo on its roster, made up of Smooth Legend and Dope Merchant. The label is the operation; the duo is the talent. Paperwork has been filed accordingly.</p>
+          <p>After their final collaborative single, <em>Leden</em>, Smooth Legend and Dope Merchant announced their retirement as a duo. The label respects this decision, while continuing to monitor the situation closely.</p>
+          <p>Since then, Smooth Legend released <em>Mistletoe Poisoning</em>, a Christmas single album made entirely by him. Dope Merchant has now returned with <em>Doping Around</em>, his latest solo single album and the newest release in the catalogue.</p>
+          <div class="smallprint">Official company name: Sewerpipe Production Record Label Company Limited™. “Sewerpipe Records” is the shorter name used on releases and correspondence.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controversy" id="mistletoe-controversy">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">A statement from management</div>
+          <h2>THE MISTLETOE<br>CONTROVERSY.</h2>
+        </div>
+        <div class="controversy-copy">
+          <p><strong>UPDATE: THE SONG WAS STOLEN.</strong> After a lengthy internal investigation, Sewerpipe Records can confirm that “Chestnut Merchant, I Think” was taken. The evidence was compelling. The paperwork was extensive. Someone had apparently stolen the song from the internet, where it had previously been available to everyone.</p>
+          <p>We are now required to correct that statement. <strong>The song was not stolen.</strong> It was removed following a claim that it contained vocals belonging to Nat King Cole. Smooth Legend maintains that he performed the vocals himself and wrote the lyrics himself. Any resemblance is, according to the artist, coincidental.</p>
+          <p>So to be absolutely clear: first we said it was stolen. Then we said it was not stolen. Both statements have now been entered into the official record, which is how this company handles complicated matters.</p>
+          <p>The song was intended as a tribute to Dope Merchant during the making of <em>Mistletoe Poisoning</em>. Instead, it became a dispute involving a Christmas song, a rights claim, and several people who probably did not expect to spend December reading emails about chestnuts.</p>
+          <p><strong>One final clarification:</strong> the label is not alleging that any individual stole anything. The word “stolen” was used in the first update in the broad, dramatic, and legally unhelpful sense.</p>
+          <div class="case-file">Case status: somehow still disputed · Song: “Chestnut Merchant, I Think” · Corporate slugs: not commenting</div>
+          <button class="button story-button" id="caseButton" type="button">Read the final final ruling ↗</button>
+          <div class="truth" id="caseReveal" role="status" aria-live="polite">
+            <span class="laugh">IT WASN’T STOLEN.</span><br>
+            We have now corrected the correction. The song was simply taken down after a claim. Please disregard all previous versions of this paragraph, including this one.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:0; padding-bottom:54px;">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div>
+            <div class="eyebrow">Submissions / enquiries</div>
+            <h2>HAVE SOMETHING FOR US?</h2>
+          </div>
+          <a class="button dark" href="https://soundcloud.com/smooth-dope" target="_blank" rel="noopener">Find us on SoundCloud ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Sewerpipe Production Record Label Company Limited™</span>
+    <span>Independent releases. Properly underground.</span>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Elements gently enter as they scroll into view.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+
+    const caseButton = document.getElementById("caseButton");
+    const caseReveal = document.getElementById("caseReveal");
+    caseButton.addEventListener("click", () => {
+      caseReveal.classList.add("show");
+      caseButton.textContent = "Final ruling issued ✓";
+      caseButton.disabled = true;
+      caseReveal.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    const turtleButton = document.getElementById("turtleButton");
+    const turtleReveal = document.getElementById("turtleReveal");
+    turtleButton.addEventListener("click", () => {
+      turtleReveal.classList.add("show");
+      turtleButton.textContent = "Status confirmed ✓";
+      turtleButton.disabled = true;
+      turtleReveal.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // A small, entirely disproportionate celebration when the reader reaches the end.
+    const confettiHook = document.getElementById("confettiHook");
+    let confettiLaunched = false;
+    const confettiObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !confettiLaunched) {
+          confettiLaunched = true;
+          confettiHook.classList.add("arrived");
+          for (let i = 0; i < 46; i++) {
+            const piece = document.createElement("span");
+            piece.className = "confetti-piece";
+            piece.style.left = (Math.random() * 100) + "vw";
+            piece.style.background = ["#c7f36b", "#ff744d", "#8f79b8", "#f3d76a"][i % 4];
+            piece.style.setProperty("--drift", ((Math.random() - .5) * 220) + "px");
+            piece.style.animationDelay = (Math.random() * .7) + "s";
+            document.body.appendChild(piece);
+            piece.addEventListener("animationend", () => piece.remove(), { once: true });
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+    confettiObserver.observe(confettiHook);
+
+    // The official history has one small correction.
+    const truthButton = document.getElementById("truthButton");
+    const truthReveal = document.getElementById("truthReveal");
+    truthButton.addEventListener("click", () => {
+      truthReveal.classList.add("show");
+      truthButton.textContent = "Correction issued ✓";
+      truthButton.disabled = true;
+      truthButton.style.opacity = ".55";
+      truthReveal.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  </script>
+</body>
+</html>
