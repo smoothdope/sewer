@@ -121,7 +121,7 @@ footer { padding: 23px 0 32px; border-top: 1px solid var(--line); display: flex;
   .section-head { align-items: flex-start; flex-direction: column; gap: 16px; }
   .release-grid { grid-template-columns: 1fr; }
   .release { display: grid; grid-template-columns: 112px 1fr; column-gap: 14px; align-content: start; }
-  .cover { grid-row: span 5; margin: 0; }
+  .cover { grid-row: span 5; margin: 0; width: 250; height: 250; }
   .cover .bigtype { font-size: 34px; }
   .release-meta { align-self: end; }
   .release h3 { font-size: 21px; }
