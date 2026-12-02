@@ -34,7 +34,13 @@
     <section id="contact" class="contact-section"><div class="wrap"><div class="contact"><div><div class="eyebrow">Contact / submissions / classified turtle sightings</div><h2>WE’D LOVE TO HEAR FROM YOU.</h2><p>Our business email is coming soon. Until then, please message us on SoundCloud—we promise it is intentional, not an elaborate test of your patience.</p></div><a class="button dark" href="https://soundcloud.com/smooth-dope" target="_blank" rel="noopener">Message us on SoundCloud ↗</a></div><p class="contact-foot">Artist submissions? Use the <a href="https://forms.cloud.microsoft/r/MsRxBPQwCP" target="_blank" rel="noopener">artist interest form</a> so your music lands in the right folder. We have several.</p></div></section>
   </main>
   <footer class="wrap"><span>© <span id="year"></span> Sewerpipe Production Record Label Company Limited™</span><span>Independent releases. Properly underground.</span></footer>
-  <script src="story-interactions.js"></script>
+  <script>
+    document.querySelectorAll(".story-card").forEach(card => {
+        card.addEventListener("click", () => {
+            card.classList.toggle("expanded");
+        });
+    });
+  </script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     const revealObserver = new IntersectionObserver((entries) => {
