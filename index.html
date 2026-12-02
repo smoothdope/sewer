@@ -35,11 +35,62 @@
   </main>
   <footer class="wrap"><span>© <span id="year"></span> Sewerpipe Production Record Label Company Limited™</span><span>Independent releases. Properly underground.</span></footer>
   <script>
-    document.querySelectorAll(".story-card").forEach(card => {
-        card.addEventListener("click", () => {
-            card.classList.toggle("expanded");
-        });
+  document.addEventListener("DOMContentLoaded", function() {
+  
+    const cards = document.querySelectorAll(".story-card");
+  
+    const modal = document.createElement("div");
+    modal.className = "story-modal";
+    modal.hidden = true;
+  
+    modal.innerHTML = `
+      <div class="story-modal-content">
+        <button class="story-close">CLOSE ✕</button>
+        <div class="story-content"></div>
+      </div>
+    `;
+  
+    document.body.appendChild(modal);
+  
+    const content = modal.querySelector(".story-content");
+    const closeButton = modal.querySelector(".story-close");
+  
+    function closeStory() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      content.innerHTML = "";
+    }
+  
+    cards.forEach(card => {
+      card.addEventListener("click", function() {
+  
+        content.innerHTML = "";
+  
+        const fullStory = card.cloneNode(true);
+        content.appendChild(fullStory);
+  
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+  
+        closeButton.focus();
+      });
     });
+  
+    closeButton.addEventListener("click", closeStory);
+  
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) {
+        closeStory();
+      }
+    });
+  
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && !modal.hidden) {
+        closeStory();
+      }
+    });
+  
+  });
   </script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
