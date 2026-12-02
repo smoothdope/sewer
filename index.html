@@ -55,19 +55,16 @@
     const content = modal.querySelector(".story-content");
     const closeButton = modal.querySelector(".story-close");
   
-    function closeStory() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-      content.innerHTML = "";
-    }
-  
     cards.forEach(card => {
       card.addEventListener("click", function() {
   
-        content.innerHTML = "";
-  
         const fullStory = card.cloneNode(true);
-        content.appendChild(fullStory);
+  
+        // Remove the click styling from the copied article
+        fullStory.style.cursor = "default";
+  
+        // Show the COMPLETE article
+        content.replaceChildren(fullStory);
   
         modal.hidden = false;
         document.body.style.overflow = "hidden";
@@ -76,12 +73,16 @@
       });
     });
   
+    function closeStory() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      content.replaceChildren();
+    }
+  
     closeButton.addEventListener("click", closeStory);
   
     modal.addEventListener("click", function(event) {
-      if (event.target === modal) {
-        closeStory();
-      }
+      if (event.target === modal) closeStory();
     });
   
     document.addEventListener("keydown", function(event) {
