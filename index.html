@@ -36,52 +36,61 @@
   <footer class="wrap"><span>© <span id="year"></span> Sewerpipe Production Record Label Company Limited™</span><span>Independent releases. Properly underground.</span></footer>
   <script>
   document.addEventListener("DOMContentLoaded", () => {
-  
+
     const modal = document.createElement("div");
     modal.className = "story-modal";
     modal.hidden = true;
-  
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+
     modal.innerHTML = `
       <div class="story-modal-content">
         <button class="story-close">CLOSE ✕</button>
         <article class="full-story"></article>
       </div>
     `;
-  
+
     document.body.appendChild(modal);
-  
+
+    const modalBox = modal.querySelector(".story-modal-content");
     const fullStory = modal.querySelector(".full-story");
-  
+
     document.querySelectorAll(".story-card").forEach(card => {
-  
+
       card.addEventListener("click", () => {
-  
+
         // Copy EVERYTHING inside the selected story card
         fullStory.innerHTML = card.innerHTML;
-  
+
+        // Carry the card's colour theme into the popup
+        modalBox.dataset.theme = card.classList.contains("story-card-dark") ? "dark"
+                               : card.classList.contains("story-card-orange") ? "orange"
+                               : "light";
+        modalBox.scrollTop = 0;
+
         modal.hidden = false;
         document.body.style.overflow = "hidden";
-  
+
       });
-  
+
     });
-  
+
     function closeStory() {
       modal.hidden = true;
       document.body.style.overflow = "";
       fullStory.innerHTML = "";
     }
-  
+
     modal.querySelector(".story-close").addEventListener("click", closeStory);
-  
+
     modal.addEventListener("click", event => {
       if (event.target === modal) closeStory();
     });
-  
+
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && !modal.hidden) closeStory();
     });
-  
+
   });
   </script>
   <script>
