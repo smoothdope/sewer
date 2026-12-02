@@ -35,9 +35,7 @@
   </main>
   <footer class="wrap"><span>© <span id="year"></span> Sewerpipe Production Record Label Company Limited™</span><span>Independent releases. Properly underground.</span></footer>
   <script>
-  document.addEventListener("DOMContentLoaded", function() {
-  
-    const cards = document.querySelectorAll(".story-card");
+  document.addEventListener("DOMContentLoaded", () => {
   
     const modal = document.createElement("div");
     modal.className = "story-modal";
@@ -46,49 +44,42 @@
     modal.innerHTML = `
       <div class="story-modal-content">
         <button class="story-close">CLOSE ✕</button>
-        <div class="story-content"></div>
+        <article class="full-story"></article>
       </div>
     `;
   
     document.body.appendChild(modal);
   
-    const content = modal.querySelector(".story-content");
-    const closeButton = modal.querySelector(".story-close");
+    const fullStory = modal.querySelector(".full-story");
   
-    cards.forEach(card => {
-      card.addEventListener("click", function() {
+    document.querySelectorAll(".story-card").forEach(card => {
   
-        const fullStory = card.cloneNode(true);
+      card.addEventListener("click", () => {
   
-        // Remove the click styling from the copied article
-        fullStory.style.cursor = "default";
-  
-        // Show the COMPLETE article
-        content.replaceChildren(fullStory);
+        // Copy EVERYTHING inside the selected story card
+        fullStory.innerHTML = card.innerHTML;
   
         modal.hidden = false;
         document.body.style.overflow = "hidden";
   
-        closeButton.focus();
       });
+  
     });
   
     function closeStory() {
       modal.hidden = true;
       document.body.style.overflow = "";
-      content.replaceChildren();
+      fullStory.innerHTML = "";
     }
   
-    closeButton.addEventListener("click", closeStory);
+    modal.querySelector(".story-close").addEventListener("click", closeStory);
   
-    modal.addEventListener("click", function(event) {
+    modal.addEventListener("click", event => {
       if (event.target === modal) closeStory();
     });
   
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape" && !modal.hidden) {
-        closeStory();
-      }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !modal.hidden) closeStory();
     });
   
   });
